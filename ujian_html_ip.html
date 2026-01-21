@@ -1,0 +1,235 @@
+ujian
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; padding: 50px; }
+        .login-box { background: white; padding: 20px; max-width: 350px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { padding: 10px; width: 100%; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="btnLogin">Login</button>
+</div>
+
+<script>
+    // Username dan password contoh
+    const USERNAME = "admin";
+    const PASSWORD = "12345";
+
+    document.getElementById('btnLogin').addEventListener('click', function() {
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+
+        if(user === USERNAME && pass === PASSWORD) {
+            alert("Login berhasil!");
+            // Arahkan ke halaman berikutnya, misal halaman utama
+            window.location.href = "halaman2.html"; 
+        } else {
+            alert("Username atau password salah!");
+        }
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Data Sekolah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+        .form-box {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Form Data Sekolah</h2>
+
+    <label>Nama Lengkap:</label>
+    <input type="text" placeholder="Masukkan nama kamu" required>
+
+    <label>Alamat Sekolah:</label>
+    <textarea placeholder="Masukkan alamat sekolah" required></textarea>
+
+    <button type="submit">Kirim</button>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; padding: 50px; }
+        .box { background: white; padding: 20px; max-width: 350px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { padding: 10px; width: 100%; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="btnLogin">Login</button>
+</div>
+
+<script>
+    const USERNAME = "admin";
+    const PASSWORD = "12345";
+
+    document.getElementById('btnLogin').addEventListener('click', function() {
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+
+        if(user === USERNAME && pass === PASSWORD) {
+            alert("Login berhasil!");
+            localStorage.setItem("loggedIn", "true");
+            window.location.href = "form_siswa.html";
+        } else {
+            alert("Username atau password salah!");
+        }
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Data Siswa</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; padding: 30px; }
+        .box { background: white; padding: 20px; max-width: 400px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;}
+        button { padding: 10px; width: 100%; background-color: #4CAF50; color: white; border: none; cursor: pointer;}
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Form Data Siswa</h2>
+    <label>Nama Lengkap:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+    <label>Alamat Sekolah:</label>
+    <textarea id="alamat" placeholder="Masukkan alamat sekolah"></textarea>
+    <button id="btnKirim">Lanjut ke Soal</button>
+</div>
+
+<script>
+    if(localStorage.getItem("loggedIn") !== "true") {
+        alert("Silakan login dulu!");
+        window.location.href = "login.html";
+    }
+
+    document.getElementById('btnKirim').addEventListener('click', function() {
+        const nama = document.getElementById('nama').value.trim();
+        const alamat = document.getElementById('alamat').value.trim();
+
+        if(!nama || !alamat) {
+            alert("Harap isi semua kolom!");
+            return;
+        }
+
+        // Simpan data sementara agar soal.html bisa pakai
+        localStorage.setItem("nama", nama);
+        localStorage.setItem("alamat", alamat);
+
+        window.location.href = "soal.html";
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Soal IPS</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; padding: 30px; }
+        .box { background: white; padding: 20px; max-width: 600px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        input[type="text"] { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;}
+        button { padding: 10px; width: 100%; background-color: #4CAF50; color: white; border: none; cursor: pointer;}
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Soal IPS</h2>
+    <p>Nama Siswa: <span id="tampilNama"></span></p>
+    <p>Alamat Sekolah: <span id="tampilAlamat"></span></p>
+
+    <h3>Soal 1: Ibukota Indonesia adalah…</h3>
+    <input type="text" placeholder="Jawabanmu">
+
+    <h3>Soal 2: Sungai terpanjang di Indonesia adalah…</h3>
+    <input type="text" placeholder="Jawabanmu">
+
+    <button onclick="alert('Jawaban dikirim!')">Kirim Jawaban</button>
+</div>
+
+<script>
+    if(localStorage.getItem("loggedIn") !== "true") {
+        alert("Silakan login dulu!");
+        window.location.href = "login.html";
+    }
+
+    // Tampilkan nama & alamat dari form_siswa.html
+    document.getElementById("tampilNama").innerText = localStorage.getItem("nama");
+    document.getElementById("tampilAlamat").innerText = localStorage.getItem("alamat");
+</script>
+
+</body>
+</html>
+
